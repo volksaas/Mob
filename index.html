@@ -240,6 +240,148 @@ a{color:inherit;text-decoration:none}
   .js .reveal{opacity:1;transform:none}
 }
 
+/* ===== Intelligent Commerce — painéis de consulta ===== */
+button.service{
+  font:inherit;color:inherit;text-align:left;background:transparent;border:0;margin:0;
+  cursor:pointer;-webkit-appearance:none;appearance:none;
+}
+.svc-go{flex:none;width:16px;height:16px;color:#5b5b62;transition:transform .2s var(--lux),color .2s var(--ease)}
+.service:active .svc-go{transform:translateX(2px);color:var(--silver)}
+@media (hover:hover){.service:hover .svc-go{transform:translateX(2px);color:var(--silver)}}
+
+.sheet[hidden],.scrim[hidden]{display:none!important}
+.lock{position:fixed;left:0;right:0;overflow:hidden}
+
+.scrim{
+  position:fixed;inset:0;z-index:40;background:rgba(5,5,5,.62);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;transition:opacity .32s var(--lux);
+}
+.scrim.on{opacity:1}
+
+.sheet{
+  position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:50;
+  width:100%;max-width:520px;margin:0 auto;
+  max-height:calc(var(--vvh,100dvh) * .9 - env(safe-area-inset-top));
+  display:flex;flex-direction:column;
+  background:#101010;color:var(--white);
+  border:1px solid rgba(255,255,255,.08);border-bottom:0;
+  border-radius:22px 22px 0 0;
+  box-shadow:0 -20px 50px rgba(0,0,0,.45);
+  transform:translateY(104%);transition:transform .42s var(--lux);
+  outline:none;
+}
+.sheet.on{transform:none}
+.sheet::before{
+  content:"";position:absolute;left:12%;right:12%;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(191,195,200,.35),transparent);
+}
+.sheet-grab{width:36px;height:5px;border-radius:99px;background:#2e2e33;margin:9px auto 0;flex:none}
+.sheet-head{display:flex;align-items:flex-start;gap:14px;padding:14px 20px 14px;flex:none;border-bottom:1px solid var(--line)}
+.sheet-head>div{flex:1;min-width:0}
+.sheet-title{margin:0;font-size:19px;font-weight:650;letter-spacing:-.015em;line-height:1.2}
+.sheet-sub{margin:5px 0 0;color:#8A8A93;font-size:13.5px;line-height:1.35}
+.sheet-x{
+  flex:none;display:grid;place-items:center;width:34px;height:34px;margin:-2px -6px 0 0;
+  border-radius:50%;border:0;background:#1c1c1e;color:#BFC3C8;cursor:pointer;
+  transition:background-color .2s var(--ease),transform .2s var(--lux);
+}
+.sheet-x svg{width:16px;height:16px}
+.sheet-x:active{transform:scale(.92)}
+.sheet-x:focus-visible{outline:2px solid #BFC3C8;outline-offset:2px}
+@media (hover:hover){.sheet-x:hover{background:#252525;color:#fff}}
+
+.sheet-body{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:6px 20px 18px;
+}
+.fgroup{margin-top:20px}
+.flabel{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;
+  color:#BFC3C8;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+}
+.hint{color:#5b5b62;font-size:10.5px;font-weight:500;letter-spacing:.04em;text-transform:none}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.brands .chip:last-child{grid-column:span 2}
+.chip{
+  position:relative;min-height:40px;padding:9px 14px;border-radius:12px;
+  font:inherit;font-size:13.5px;font-weight:500;letter-spacing:-.005em;line-height:1.2;
+  color:var(--white);background:#151515;border:1px solid #252525;cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .18s var(--lux);
+}
+.chip:active{transform:scale(.97)}
+.chip:focus-visible{outline:2px solid #BFC3C8;outline-offset:2px}
+.chip[aria-pressed="true"]{background:#fff;color:#050505;border-color:#fff;animation:pick .26s var(--lux)}
+@keyframes pick{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+@media (hover:hover){.chip:hover{border-color:#3a3a3f}.chip[aria-pressed="true"]:hover{border-color:#fff}}
+
+.field{
+  display:block;width:100%;min-height:48px;padding:12px 14px;border-radius:12px;
+  font:inherit;font-size:16px;color:var(--white);background:#151515;border:1px solid #252525;
+  -webkit-appearance:none;appearance:none;transition:border-color .2s var(--ease),background-color .2s var(--ease);
+}
+.field::placeholder{color:#5b5b62}
+.field:focus{outline:none;border-color:#BFC3C8;background:#121212}
+.field.area{resize:vertical;min-height:88px;line-height:1.4}
+.extra{margin-top:10px}
+.extra.show{animation:extraIn .3s var(--lux)}
+@keyframes extraIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.preview-wrap{margin-top:24px}
+.preview-toggle{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 0;border:0;background:none;cursor:pointer;
+  font:inherit;font-size:13px;font-weight:500;color:#BFC3C8;
+}
+.preview-toggle svg{width:14px;height:14px;transition:transform .25s var(--lux)}
+.preview-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.preview-toggle:focus-visible{outline:2px solid #BFC3C8;outline-offset:3px;border-radius:4px}
+.preview{margin-top:10px;padding:14px 16px;border-radius:12px;background:#050505;border:1px solid #1f1f22;animation:extraIn .3s var(--lux)}
+.preview-text{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:13px;line-height:1.5;color:#d4d4d8}
+
+.sheet-foot{
+  flex:none;padding:12px 20px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);background:#101010;
+}
+.confirm{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:14px;
+  background:#fff;color:#050505;font-size:15.5px;font-weight:600;letter-spacing:-.01em;
+  border:1px solid #fff;
+  transition:transform .2s var(--lux),filter .2s var(--ease);
+}
+.confirm .btn-wa{width:20px;height:20px;flex:none}
+.confirm .btn-arrow{width:15px;height:15px;flex:none;color:#52525b;transition:transform .2s var(--lux)}
+.confirm::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;
+  background:conic-gradient(from var(--beam),transparent 0deg,transparent 290deg,rgba(161,161,170,.5) 325deg,#71717A 350deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+          mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  opacity:0;
+}
+.confirm.beam::after{animation:confirmBeam .9s linear}
+@keyframes confirmBeam{0%{--beam:0deg;opacity:0}15%{opacity:1}80%{opacity:1}100%{--beam:360deg;opacity:0}}
+.confirm:active{transform:scale(.985);filter:brightness(.96)}
+.confirm:active .btn-arrow{transform:translate(2px,-2px)}
+.confirm:focus-visible{outline:2px solid #BFC3C8;outline-offset:3px}
+@media (hover:hover){.confirm:hover .btn-arrow{transform:translate(2px,-2px);color:#050505}}
+.foot-note{margin:8px 0 0;text-align:center;color:#5b5b62;font-size:11.5px}
+
+@media (max-width:350px){
+  .sheet-head,.sheet-body,.sheet-foot{padding-left:16px;padding-right:16px}
+  .chip{padding:8px 11px;font-size:13px}
+  .chips.brands{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  .sheet,.scrim{transition:none}
+  .chip[aria-pressed="true"],.extra.show,.preview{animation:none}
+  .confirm.beam::after{animation:none}
+}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -298,29 +440,29 @@ a{color:inherit;text-decoration:none}
     <h2 class="label reveal" id="especialidades">Nossas especialidades</h2>
     <div class="services reveal">
 
-      <a class="tap service" href="https://wa.me/5598982615803?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20os%20celulares%20dispon%C3%ADveis%20na%20loja." target="_blank" rel="noopener" aria-label="Venda de celulares: falar no WhatsApp">
+      <button type="button" class="tap service" data-open="phones" aria-haspopup="dialog" aria-controls="sheet-phones" aria-label="Venda de celulares: abrir consulta">
         <span class="svc-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 4.75h3"/><path d="M11 19h2"/></svg>
         </span>
         <span class="txt"><span class="title">Venda de celulares</span><span class="desc">Encontre seu próximo smartphone.</span></span>
-        <svg class="wa-mini" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" fill-rule="evenodd" d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0zm5.422 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
-      </a>
+        <svg class="svc-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
 
-      <a class="tap service" href="https://wa.me/5598982615803?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20os%20acess%C3%B3rios%20dispon%C3%ADveis%20na%20loja." target="_blank" rel="noopener" aria-label="Acessórios: falar no WhatsApp">
+      <button type="button" class="tap service" data-open="parts" aria-haspopup="dialog" aria-controls="sheet-parts" aria-label="Peças e acessórios: abrir consulta">
         <span class="svc-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8"/></svg>
         </span>
-        <span class="txt"><span class="title">Acessórios</span><span class="desc">Proteção, estilo e tecnologia.</span></span>
-        <svg class="wa-mini" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" fill-rule="evenodd" d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0zm5.422 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.040 1.016-1.040 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
-      </a>
+        <span class="txt"><span class="title">Peças e acessórios</span><span class="desc">Proteção, estilo e tecnologia.</span></span>
+        <svg class="svc-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
 
-      <a class="tap service" href="https://wa.me/5598982615803?text=Ol%C3%A1%21%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20a%20assist%C3%AAncia%20t%C3%A9cnica." target="_blank" rel="noopener" aria-label="Assistência técnica: falar no WhatsApp">
+      <button type="button" class="tap service" data-open="tech" aria-haspopup="dialog" aria-controls="sheet-tech" aria-label="Assistência técnica: abrir consulta">
         <span class="svc-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="2" width="10" height="17" rx="2.5"/><path d="M7.5 16h2"/><path d="M19.6 9.4a2.6 2.6 0 01-3.3 3.3L13.5 15.5"/><path d="M19.6 9.4l-1.7 1.7-1.6-.4-.4-1.6 1.7-1.7a2.6 2.6 0 012 2z"/><path d="M11 18l2.5-2.5 1.8 1.8L12.8 19.8"/><path d="M8 22h8"/></svg>
         </span>
         <span class="txt"><span class="title">Assistência técnica</span><span class="desc">Cuidado especializado para seu aparelho.</span></span>
-        <svg class="wa-mini" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" fill-rule="evenodd" d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0zm5.422 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
-      </a>
+        <svg class="svc-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
 
     </div>
   </section>
@@ -329,6 +471,86 @@ a{color:inherit;text-decoration:none}
   <footer class="sign reveal">Desenvolvido por <a href="https://volksaas.com.br" target="_blank" rel="noopener">VOLKSAAS</a></footer>
 
 </main>
+<div class="scrim" data-close hidden></div>
+<div class="sheet" id="sheet-phones" data-form="phones" role="dialog" aria-modal="true" aria-labelledby="sheet-phones-t" aria-describedby="sheet-phones-d" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <div>
+      <h2 class="sheet-title" id="sheet-phones-t">Encontre seu próximo smartphone.</h2>
+      <p class="sheet-sub" id="sheet-phones-d">Conte-nos o que procura e consulte nossa equipe.</p>
+    </div>
+    <button type="button" class="sheet-x" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div class="fgroup"><p class="flabel" id="g32899577">Marca desejada</p><div class="chips brands" data-mode="single" role="group" aria-labelledby="g32899577"><button type="button" class="chip" data-field="brand" data-value="Apple" aria-pressed="false">Apple</button><button type="button" class="chip" data-field="brand" data-value="Samsung" aria-pressed="false">Samsung</button><button type="button" class="chip" data-field="brand" data-value="Motorola" aria-pressed="false">Motorola</button><button type="button" class="chip" data-field="brand" data-value="Xiaomi" aria-pressed="false">Xiaomi</button><button type="button" class="chip" data-field="brand" data-value="Redmi" aria-pressed="false">Redmi</button><button type="button" class="chip" data-field="brand" data-value="POCO" aria-pressed="false">POCO</button><button type="button" class="chip" data-field="brand" data-value="Realme" aria-pressed="false">Realme</button><button type="button" class="chip" data-field="brand" data-value="Honor" aria-pressed="false">Honor</button><button type="button" class="chip" data-field="brand" data-value="ASUS" aria-pressed="false">ASUS</button><button type="button" class="chip" data-field="brand" data-value="Outra marca" aria-pressed="false">Outra marca</button><button type="button" class="chip" data-field="brand" data-value="Ainda não decidi" aria-pressed="false">Ainda não decidi</button></div></div><div class="extra" data-show="brand=Outra marca" hidden><label class="sr" for="phones-brandOther">Nome da marca</label><input class="field" id="phones-brandOther" data-field="brandOther" type="text" autocomplete="off" maxlength="80" placeholder="Qual marca?"></div><div class="fgroup"><label class="flabel" for="phones-model">Qual modelo você procura?</label><input class="field" id="phones-model" data-field="model" type="text" autocomplete="off" maxlength="80" placeholder="Ex.: iPhone 13, Galaxy A55, Redmi Note 14..."></div><div class="fgroup"><p class="flabel" id="g90525620">Condição desejada</p><div class="chips " data-mode="single" role="group" aria-labelledby="g90525620"><button type="button" class="chip" data-field="condition" data-value="Novo" aria-pressed="false">Novo</button><button type="button" class="chip" data-field="condition" data-value="Seminovo" aria-pressed="false">Seminovo</button><button type="button" class="chip" data-field="condition" data-value="Qualquer condição" aria-pressed="false">Qualquer condição</button></div></div><div class="fgroup"><p class="flabel" id="g26077742">Faixa de investimento<span class="hint">opcional</span></p><div class="chips " data-mode="single" role="group" aria-labelledby="g26077742"><button type="button" class="chip" data-field="budget" data-value="Até R$ 1.000" aria-pressed="false">Até R$ 1.000</button><button type="button" class="chip" data-field="budget" data-value="R$ 1.000 a R$ 2.000" aria-pressed="false">R$ 1.000 a R$ 2.000</button><button type="button" class="chip" data-field="budget" data-value="R$ 2.000 a R$ 3.000" aria-pressed="false">R$ 2.000 a R$ 3.000</button><button type="button" class="chip" data-field="budget" data-value="R$ 3.000 a R$ 5.000" aria-pressed="false">R$ 3.000 a R$ 5.000</button><button type="button" class="chip" data-field="budget" data-value="Acima de R$ 5.000" aria-pressed="false">Acima de R$ 5.000</button><button type="button" class="chip" data-field="budget" data-value="Ainda não decidi" aria-pressed="false">Ainda não decidi</button></div></div><div class="fgroup"><label class="flabel" for="phones-notes">Observações<span class="hint">opcional</span></label><textarea class="field area" id="phones-notes" data-field="notes" rows="3" maxlength="400" placeholder="Cor, armazenamento ou outra preferência"></textarea></div>
+    <div class="fgroup preview-wrap">
+      <button type="button" class="preview-toggle" aria-expanded="false" aria-controls="sheet-phones-pv">
+        <span>Visualizar mensagem</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="preview" id="sheet-phones-pv" hidden><pre class="preview-text" aria-live="polite"></pre></div>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <a class="confirm" href="https://wa.me/5598982615803" target="_blank" rel="noopener">
+      <svg class="btn-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" fill-rule="evenodd" d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0zm5.422 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg><span>Consultar disponibilidade</span><svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+    </a>
+    <p class="foot-note">Você revisa e envia a mensagem no WhatsApp.</p>
+  </div>
+</div>
+<div class="sheet" id="sheet-parts" data-form="parts" role="dialog" aria-modal="true" aria-labelledby="sheet-parts-t" aria-describedby="sheet-parts-d" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <div>
+      <h2 class="sheet-title" id="sheet-parts-t">Encontre o que seu aparelho precisa.</h2>
+      <p class="sheet-sub" id="sheet-parts-d">Selecione seu aparelho e informe o produto desejado.</p>
+    </div>
+    <button type="button" class="sheet-x" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div class="fgroup"><p class="flabel" id="g30703465">Marca do aparelho</p><div class="chips brands" data-mode="single" role="group" aria-labelledby="g30703465"><button type="button" class="chip" data-field="brand" data-value="Apple" aria-pressed="false">Apple</button><button type="button" class="chip" data-field="brand" data-value="Samsung" aria-pressed="false">Samsung</button><button type="button" class="chip" data-field="brand" data-value="Motorola" aria-pressed="false">Motorola</button><button type="button" class="chip" data-field="brand" data-value="Xiaomi" aria-pressed="false">Xiaomi</button><button type="button" class="chip" data-field="brand" data-value="Redmi" aria-pressed="false">Redmi</button><button type="button" class="chip" data-field="brand" data-value="POCO" aria-pressed="false">POCO</button><button type="button" class="chip" data-field="brand" data-value="Realme" aria-pressed="false">Realme</button><button type="button" class="chip" data-field="brand" data-value="Honor" aria-pressed="false">Honor</button><button type="button" class="chip" data-field="brand" data-value="ASUS" aria-pressed="false">ASUS</button><button type="button" class="chip" data-field="brand" data-value="Outra marca" aria-pressed="false">Outra marca</button><button type="button" class="chip" data-field="brand" data-value="Ainda não decidi" aria-pressed="false">Ainda não decidi</button></div></div><div class="extra" data-show="brand=Outra marca" hidden><label class="sr" for="parts-brandOther">Nome da marca</label><input class="field" id="parts-brandOther" data-field="brandOther" type="text" autocomplete="off" maxlength="80" placeholder="Qual marca?"></div><div class="fgroup"><label class="flabel" for="parts-model">Modelo do aparelho</label><input class="field" id="parts-model" data-field="model" type="text" autocomplete="off" maxlength="80" placeholder="Ex.: iPhone 11, Moto G54, Galaxy A15..."></div><div class="fgroup"><p class="flabel" id="g38930823">Peças<span class="hint">selecione um ou mais</span></p><div class="chips " data-mode="multi" role="group" aria-labelledby="g38930823"><button type="button" class="chip" data-field="products" data-value="Tela / Display" aria-pressed="false">Tela / Display</button><button type="button" class="chip" data-field="products" data-value="Bateria" aria-pressed="false">Bateria</button><button type="button" class="chip" data-field="products" data-value="Conector de carga" aria-pressed="false">Conector de carga</button><button type="button" class="chip" data-field="products" data-value="Câmera frontal" aria-pressed="false">Câmera frontal</button><button type="button" class="chip" data-field="products" data-value="Câmera traseira" aria-pressed="false">Câmera traseira</button><button type="button" class="chip" data-field="products" data-value="Tampa traseira" aria-pressed="false">Tampa traseira</button><button type="button" class="chip" data-field="products" data-value="Alto-falante" aria-pressed="false">Alto-falante</button><button type="button" class="chip" data-field="products" data-value="Microfone" aria-pressed="false">Microfone</button><button type="button" class="chip" data-field="products" data-value="Botões" aria-pressed="false">Botões</button><button type="button" class="chip" data-field="products" data-value="Flex" aria-pressed="false">Flex</button><button type="button" class="chip" data-field="products" data-value="Outra peça" aria-pressed="false">Outra peça</button></div></div><div class="extra" data-show="products=Outra peça" hidden><label class="sr" for="parts-partOther">Qual peça?</label><input class="field" id="parts-partOther" data-field="partOther" type="text" autocomplete="off" maxlength="80" placeholder="Qual peça você procura?"></div><div class="fgroup"><p class="flabel" id="g77054717">Acessórios<span class="hint">selecione um ou mais</span></p><div class="chips " data-mode="multi" role="group" aria-labelledby="g77054717"><button type="button" class="chip" data-field="products" data-value="Capinha" aria-pressed="false">Capinha</button><button type="button" class="chip" data-field="products" data-value="Película" aria-pressed="false">Película</button><button type="button" class="chip" data-field="products" data-value="Carregador" aria-pressed="false">Carregador</button><button type="button" class="chip" data-field="products" data-value="Cabo USB" aria-pressed="false">Cabo USB</button><button type="button" class="chip" data-field="products" data-value="Fone de ouvido" aria-pressed="false">Fone de ouvido</button><button type="button" class="chip" data-field="products" data-value="Adaptador" aria-pressed="false">Adaptador</button><button type="button" class="chip" data-field="products" data-value="Power bank" aria-pressed="false">Power bank</button><button type="button" class="chip" data-field="products" data-value="Outro acessório" aria-pressed="false">Outro acessório</button></div></div><div class="extra" data-show="products=Outro acessório" hidden><label class="sr" for="parts-accOther">Qual acessório?</label><input class="field" id="parts-accOther" data-field="accOther" type="text" autocomplete="off" maxlength="80" placeholder="Qual acessório você procura?"></div><div class="fgroup"><label class="flabel" for="parts-notes">Informações adicionais<span class="hint">opcional</span></label><textarea class="field area" id="parts-notes" data-field="notes" rows="3" maxlength="400" placeholder="Cor, tipo de película, quantidade..."></textarea></div>
+    <div class="fgroup preview-wrap">
+      <button type="button" class="preview-toggle" aria-expanded="false" aria-controls="sheet-parts-pv">
+        <span>Visualizar mensagem</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="preview" id="sheet-parts-pv" hidden><pre class="preview-text" aria-live="polite"></pre></div>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <a class="confirm" href="https://wa.me/5598982615803" target="_blank" rel="noopener">
+      <svg class="btn-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" fill-rule="evenodd" d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0zm5.422 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg><span>Consultar peças e acessórios</span><svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+    </a>
+    <p class="foot-note">Você revisa e envia a mensagem no WhatsApp.</p>
+  </div>
+</div>
+<div class="sheet" id="sheet-tech" data-form="tech" role="dialog" aria-modal="true" aria-labelledby="sheet-tech-t" aria-describedby="sheet-tech-d" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <div>
+      <h2 class="sheet-title" id="sheet-tech-t">Como podemos ajudar seu aparelho?</h2>
+      <p class="sheet-sub" id="sheet-tech-d">Informe o modelo e descreva o problema para nossa equipe.</p>
+    </div>
+    <button type="button" class="sheet-x" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div class="fgroup"><p class="flabel" id="g30703465">Marca do aparelho</p><div class="chips brands" data-mode="single" role="group" aria-labelledby="g30703465"><button type="button" class="chip" data-field="brand" data-value="Apple" aria-pressed="false">Apple</button><button type="button" class="chip" data-field="brand" data-value="Samsung" aria-pressed="false">Samsung</button><button type="button" class="chip" data-field="brand" data-value="Motorola" aria-pressed="false">Motorola</button><button type="button" class="chip" data-field="brand" data-value="Xiaomi" aria-pressed="false">Xiaomi</button><button type="button" class="chip" data-field="brand" data-value="Redmi" aria-pressed="false">Redmi</button><button type="button" class="chip" data-field="brand" data-value="POCO" aria-pressed="false">POCO</button><button type="button" class="chip" data-field="brand" data-value="Realme" aria-pressed="false">Realme</button><button type="button" class="chip" data-field="brand" data-value="Honor" aria-pressed="false">Honor</button><button type="button" class="chip" data-field="brand" data-value="ASUS" aria-pressed="false">ASUS</button><button type="button" class="chip" data-field="brand" data-value="Outra marca" aria-pressed="false">Outra marca</button><button type="button" class="chip" data-field="brand" data-value="Ainda não decidi" aria-pressed="false">Ainda não decidi</button></div></div><div class="extra" data-show="brand=Outra marca" hidden><label class="sr" for="tech-brandOther">Nome da marca</label><input class="field" id="tech-brandOther" data-field="brandOther" type="text" autocomplete="off" maxlength="80" placeholder="Qual marca?"></div><div class="fgroup"><label class="flabel" for="tech-model">Modelo do aparelho</label><input class="field" id="tech-model" data-field="model" type="text" autocomplete="off" maxlength="80" placeholder="Ex.: iPhone 11, Galaxy A15, Moto G54..."></div><div class="fgroup"><p class="flabel" id="g77896213">Problema apresentado<span class="hint">selecione um ou mais</span></p><div class="chips " data-mode="multi" role="group" aria-labelledby="g77896213"><button type="button" class="chip" data-field="problems" data-value="Tela quebrada" aria-pressed="false">Tela quebrada</button><button type="button" class="chip" data-field="problems" data-value="Tela sem imagem" aria-pressed="false">Tela sem imagem</button><button type="button" class="chip" data-field="problems" data-value="Problema no touch" aria-pressed="false">Problema no touch</button><button type="button" class="chip" data-field="problems" data-value="Bateria descarregando rapidamente" aria-pressed="false">Bateria descarregando rapidamente</button><button type="button" class="chip" data-field="problems" data-value="Aparelho não carrega" aria-pressed="false">Aparelho não carrega</button><button type="button" class="chip" data-field="problems" data-value="Conector de carga danificado" aria-pressed="false">Conector de carga danificado</button><button type="button" class="chip" data-field="problems" data-value="Aparelho não liga" aria-pressed="false">Aparelho não liga</button><button type="button" class="chip" data-field="problems" data-value="Problema de áudio" aria-pressed="false">Problema de áudio</button><button type="button" class="chip" data-field="problems" data-value="Problema na câmera" aria-pressed="false">Problema na câmera</button><button type="button" class="chip" data-field="problems" data-value="Aparelho molhado" aria-pressed="false">Aparelho molhado</button><button type="button" class="chip" data-field="problems" data-value="Problema de software" aria-pressed="false">Problema de software</button><button type="button" class="chip" data-field="problems" data-value="Travamentos" aria-pressed="false">Travamentos</button><button type="button" class="chip" data-field="problems" data-value="Outro problema" aria-pressed="false">Outro problema</button></div></div><div class="extra" data-show="problems=Outro problema" hidden><label class="sr" for="tech-problemOther">Qual problema?</label><input class="field" id="tech-problemOther" data-field="problemOther" type="text" autocomplete="off" maxlength="80" placeholder="Qual problema?"></div><div class="fgroup"><label class="flabel" for="tech-notes">Descrição complementar<span class="hint">opcional</span></label><textarea class="field area" id="tech-notes" data-field="notes" rows="3" maxlength="400" placeholder="Descreva brevemente o que aconteceu com seu aparelho."></textarea></div>
+    <div class="fgroup preview-wrap">
+      <button type="button" class="preview-toggle" aria-expanded="false" aria-controls="sheet-tech-pv">
+        <span>Visualizar mensagem</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="preview" id="sheet-tech-pv" hidden><pre class="preview-text" aria-live="polite"></pre></div>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <a class="confirm" href="https://wa.me/5598982615803" target="_blank" rel="noopener">
+      <svg class="btn-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" fill-rule="evenodd" d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0zm5.422 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg><span>Solicitar orçamento técnico</span><svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+    </a>
+    <p class="foot-note">Você revisa e envia a mensagem no WhatsApp.</p>
+  </div>
+</div>
+
 
 <script>
 (function(){
@@ -359,6 +581,225 @@ a{color:inherit;text-decoration:none}
   }
   document.addEventListener('visibilitychange',function(){root.classList.toggle('fx-paused',document.hidden)});
 })();
+</script>
+<script>
+(function(){
+  'use strict';
+  var WA_NUMBER = '5598982615803';
+  var WA_BASE = 'https://wa.me/' + WA_NUMBER;
+
+  /* ---------- Estado centralizado (nada é armazenado) ---------- */
+  var state = {
+    phones:{brand:'',brandOther:'',model:'',condition:'',budget:'',notes:''},
+    parts:{brand:'',brandOther:'',model:'',products:[],partOther:'',accOther:'',notes:''},
+    tech:{brand:'',brandOther:'',model:'',problems:[],problemOther:'',notes:''}
+  };
+
+  /* ---------- FUNÇÃO 03: construir a mensagem (sem navegação) ---------- */
+  function clean(v){return (v==null?'':String(v)).replace(/\s+/g,' ').trim()}
+  function cleanMulti(v){return (v==null?'':String(v)).replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim()}
+  function joinList(a){
+    a=a.filter(Boolean);
+    if(a.length<2)return a.join('');
+    return a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+  }
+  function brandOf(s){
+    if(s.brand==='Outra marca')return clean(s.brandOther)||'Outra marca';
+    return clean(s.brand);
+  }
+  function withOther(list,key,other){
+    return list.map(function(v){
+      if(v===key){var o=clean(other);return o?key+' ('+o+')':key}
+      return v;
+    });
+  }
+  function build(form){
+    var s=state[form],lines=[],intro,close;
+    function add(label,val){val=clean(val);if(val)lines.push(label+': '+val)}
+    if(form==='phones'){
+      intro='Olá! Acessei a página da MOB Celulares e gostaria de consultar um smartphone.';
+      add('Categoria','Venda de celulares');
+      add('Marca desejada',brandOf(s));
+      add('Modelo',s.model);
+      add('Condição',s.condition);
+      add('Faixa de investimento',s.budget);
+      close='Gostaria de saber mais sobre disponibilidade e valores.';
+    }else if(form==='parts'){
+      intro='Olá! Acessei a página da MOB Celulares e gostaria de consultar algumas peças ou acessórios.';
+      add('Categoria','Peças e acessórios');
+      add('Marca',brandOf(s));
+      add('Modelo',s.model);
+      var p=withOther(withOther(s.products,'Outra peça',s.partOther),'Outro acessório',s.accOther);
+      add(p.length>1?'Produtos desejados':'Produto desejado',joinList(p));
+      close='Gostaria de informações sobre disponibilidade, compatibilidade e valores.';
+    }else{
+      intro='Olá! Acessei a página da MOB Celulares e gostaria de solicitar um orçamento técnico.';
+      add('Categoria','Assistência técnica');
+      add('Marca',brandOf(s));
+      add('Modelo',s.model);
+      var pr=withOther(s.problems,'Outro problema',s.problemOther);
+      add(pr.length>1?'Problemas apresentados':'Problema apresentado',joinList(pr));
+      close='Gostaria de informações sobre avaliação e orçamento.';
+    }
+    var notes=cleanMulti(s.notes);
+    var label=form==='parts'?'Informações adicionais':'Observações';
+    var body=lines.join('\n');
+    if(notes)body+='\n'+label+': '+notes;
+    return intro+'\n\n'+body+'\n\n'+close;
+  }
+  function refresh(form){
+    var sheet=document.getElementById('sheet-'+form);
+    var msg=build(form);
+    sheet.querySelector('.confirm').setAttribute('href',WA_BASE+'?text='+encodeURIComponent(msg));
+    sheet.querySelector('.preview-text').textContent=msg;
+  }
+
+  /* ---------- FUNÇÃO 02: capturar dados (sem navegação) ---------- */
+  function syncExtras(sheet,form){
+    var s=state[form];
+    [].forEach.call(sheet.querySelectorAll('.extra'),function(box){
+      var rule=box.getAttribute('data-show').split('='),f=rule[0],v=rule[1];
+      var on=Array.isArray(s[f])?s[f].indexOf(v)>-1:s[f]===v;
+      if(on&&box.hidden){box.hidden=false;box.classList.add('show')}
+      else if(!on&&!box.hidden){box.hidden=true;box.classList.remove('show')}
+    });
+  }
+  function onChip(chip,sheet,form){
+    var f=chip.getAttribute('data-field'),v=chip.getAttribute('data-value');
+    var group=chip.parentNode,multi=group.getAttribute('data-mode')==='multi';
+    var s=state[form];
+    if(multi){
+      var i=s[f].indexOf(v);
+      if(i>-1){s[f].splice(i,1);chip.setAttribute('aria-pressed','false')}
+      else{s[f].push(v);chip.setAttribute('aria-pressed','true')}
+    }else{
+      var was=s[f]===v;
+      [].forEach.call(group.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed','false')});
+      s[f]=was?'':v;
+      if(!was)chip.setAttribute('aria-pressed','true');
+    }
+    syncExtras(sheet,form);
+    refresh(form);
+  }
+
+  /* ---------- FUNÇÃO 01: abrir / fechar painel (sem navegação) ---------- */
+  var scrim=document.querySelector('.scrim'),current=null,opener=null,scrollY=0,closeTimer;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function focusables(el){
+    return [].filter.call(el.querySelectorAll('a[href],button,input,textarea,select,[tabindex]:not([tabindex="-1"])'),function(n){
+      return !n.disabled&&!n.closest('[hidden]')&&n.offsetParent!==null;
+    });
+  }
+  function lockScroll(){
+    scrollY=window.pageYOffset||document.documentElement.scrollTop;
+    document.body.style.top=(-scrollY)+'px';
+    document.body.classList.add('lock');
+  }
+  function unlockScroll(){
+    document.body.classList.remove('lock');
+    document.body.style.top='';
+    window.scrollTo(0,scrollY);
+  }
+  function open(form,from){
+    if(current)return;
+    var sheet=document.getElementById('sheet-'+form);
+    if(!sheet)return;
+    clearTimeout(closeTimer);
+    current=sheet;opener=from||document.activeElement;
+    refresh(form);
+    lockScroll();
+    scrim.hidden=false;sheet.hidden=false;
+    sheet.querySelector('.sheet-body').scrollTop=0;
+    document.querySelector('.wrap').setAttribute('aria-hidden','true');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      scrim.classList.add('on');sheet.classList.add('on');
+    })});
+    setTimeout(function(){var x=sheet.querySelector('.sheet-x');x&&x.focus({preventScroll:true})},reduce?0:60);
+  }
+  function close(){
+    if(!current)return;
+    var sheet=current;current=null;
+    sheet.classList.remove('on');scrim.classList.remove('on');
+    document.querySelector('.wrap').removeAttribute('aria-hidden');
+    unlockScroll();
+    var done=function(){sheet.hidden=true;scrim.hidden=true};
+    if(reduce)done();else closeTimer=setTimeout(done,420);
+    if(opener&&opener.focus)opener.focus({preventScroll:true});
+  }
+
+  /* ---------- Listeners (registrados uma única vez) ---------- */
+  [].forEach.call(document.querySelectorAll('[data-open]'),function(btn){
+    btn.addEventListener('click',function(e){e.preventDefault();open(btn.getAttribute('data-open'),btn)});
+  });
+  scrim.addEventListener('click',close);
+
+  [].forEach.call(document.querySelectorAll('.sheet'),function(sheet){
+    var form=sheet.getAttribute('data-form');
+    sheet.addEventListener('click',function(e){
+      var t=e.target;
+      var chip=t.closest('.chip');
+      if(chip){e.preventDefault();onChip(chip,sheet,form);return}
+      if(t.closest('[data-close]')){e.preventDefault();close();return}
+      var tg=t.closest('.preview-toggle');
+      if(tg){
+        e.preventDefault();
+        var pv=sheet.querySelector('.preview'),openNow=pv.hidden;
+        pv.hidden=!openNow;tg.setAttribute('aria-expanded',String(openNow));
+        if(openNow)refresh(form);
+        return;
+      }
+      /* FUNÇÃO 04: somente o link .confirm navega (comportamento nativo do <a>) */
+      var c=t.closest('.confirm');
+      if(c){
+        refresh(form);
+        c.classList.remove('beam');void c.offsetWidth;c.classList.add('beam');
+        setTimeout(close,250);
+      }
+    });
+    sheet.addEventListener('input',function(e){
+      var f=e.target.getAttribute('data-field');
+      if(f&&f in state[form]&&!Array.isArray(state[form][f])){state[form][f]=e.target.value;refresh(form)}
+    });
+    sheet.addEventListener('keydown',function(e){
+      if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur()}
+    });
+    var confirm=sheet.querySelector('.confirm');
+    confirm.addEventListener('pointerdown',function(){
+      confirm.classList.remove('beam');void confirm.offsetWidth;confirm.classList.add('beam');
+    });
+    refresh(form);
+  });
+
+  document.addEventListener('keydown',function(e){
+    if(!current)return;
+    if(e.key==='Escape'){e.preventDefault();close();return}
+    if(e.key==='Tab'){
+      var f=focusables(current);if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+      else if(!current.contains(document.activeElement)){e.preventDefault();first.focus()}
+    }
+  });
+
+  /* ---------- Teclado virtual / viewport ---------- */
+  var root=document.documentElement,vv=window.visualViewport;
+  function fit(){
+    if(!vv){root.style.setProperty('--vvh',window.innerHeight+'px');return}
+    var kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);
+    root.style.setProperty('--vvh',vv.height+'px');
+    root.style.setProperty('--kb',(kb>60?kb:0)+'px');
+  }
+  fit();
+  if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+  window.addEventListener('resize',fit);
+  document.addEventListener('focusin',function(e){
+    if(!current||!e.target.matches||!e.target.matches('.field'))return;
+    setTimeout(function(){e.target.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})},300);
+  });
+})();
+
 </script>
 </body>
 </html>
